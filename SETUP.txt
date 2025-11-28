@@ -1,0 +1,87 @@
+SAHYADRI PAYROLL SYSTEM - SETUP GUIDE
+======================================
+
+PREREQUISITES:
+--------------
+1. MySQL Server (version 5.7 or higher)
+2. Java Development Kit (JDK 8 or higher)
+3. MySQL Connector/J JDBC driver (mysql-connector-java-8.x.x.jar)
+
+SETUP STEPS:
+------------
+
+1. DATABASE SETUP
+   - Start MySQL server
+   - Open MySQL command line or MySQL Workbench
+   - Run the following commands:
+
+     mysql -u root -p < schema.sql
+     mysql -u root -p < setup.sql
+
+   - This will create the database, tables, and default admin user
+
+2. CONFIGURE DATABASE CONNECTION
+   - Open: src/com/sahyadri/payroll/database/DatabaseConnection.java
+   - Update the following if needed:
+     * URL: jdbc:mysql://localhost:3306/sahyadri_payroll
+     * USER: root
+     * PASSWORD: (your MySQL password)
+
+3. ADD JDBC DRIVER
+   - Download MySQL Connector/J from: https://dev.mysql.com/downloads/connector/j/
+   - Add the JAR file to your project classpath
+
+4. COMPILE AND RUN
+
+   Option A - Using Command Line:
+   ------------------------------
+   cd /Users/aneeshbhat/devvoid/db-shams
+
+   # Compile (assuming mysql-connector-java.jar is in lib folder)
+   javac -cp ".:lib/mysql-connector-java.jar" -d bin src/com/sahyadri/payroll/**/*.java
+
+   # Run
+   java -cp "bin:lib/mysql-connector-java.jar" com.sahyadri.payroll.ui.LoginFrame
+
+   Option B - Using IDE (Eclipse/IntelliJ):
+   -----------------------------------------
+   - Import project into IDE
+   - Add mysql-connector-java.jar to build path
+   - Run LoginFrame.java
+
+DEFAULT LOGIN CREDENTIALS:
+-------------------------
+Username: admin
+Password: admin123
+
+FEATURES:
+---------
+1. Employee Management - Add, view, and manage employee records
+2. Salary Processing - Calculate salaries with HRA, DA, PF, Professional Tax, Income Tax
+3. Reports - View employee salary history and generate reports
+4. Attendance & Leave (coming soon)
+
+PROJECT STRUCTURE:
+------------------
+src/com/sahyadri/payroll/
+  ├── database/      - Database connection
+  ├── model/         - Employee and Salary models
+  ├── service/       - Business logic (salary calculation, CRUD operations)
+  └── ui/            - Java Swing GUI components
+
+SALARY CALCULATION DETAILS:
+---------------------------
+- HRA: 40% of basic salary
+- DA: 20% of basic salary
+- PF (Employee): 12% of basic salary
+- PF (Employer): 12% of basic salary
+- Professional Tax: Karnataka state rules (₹150 for ₹15k-20k, ₹200 for >20k)
+- Income Tax: Standard Indian tax slabs with ₹50,000 standard deduction
+
+TROUBLESHOOTING:
+----------------
+- If connection fails: Check MySQL server is running and credentials are correct
+- If ClassNotFoundException: Ensure MySQL Connector/J is in classpath
+- If tables don't exist: Run schema.sql first, then setup.sql
+
+For more information, refer to CLAUDE.md for project overview.
